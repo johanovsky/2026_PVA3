@@ -28,6 +28,28 @@ namespace _20261102_Vyhledavani
             return nalezeno;
         }
 
+        /* vyhledavani bez zarazky - funkce */
+        public static bool bezZarazky(int[] pole, int hledany)
+        {
+            bool nalezeno = false;
+            int i = 0;
+            //dokud nenajdes
+            //a soucasne
+            //dokud jsi nevyjel z pole
+            while((nalezeno == false) && (i < pole.Length))
+            {
+                //tak hledej
+                if (pole[i] == hledany)
+                {
+                    //nalezeno
+                    nalezeno = true;
+                }
+                //jedeme na dalsi
+                i++;
+            }
+            return nalezeno;
+        }
+
         static void Main(string[] args)
         {
             /* zde vytvorime pole */
@@ -54,6 +76,15 @@ namespace _20261102_Vyhledavani
             {
                 Console.WriteLine("Cislo: " + hledany + " NALEZENO");
             } else
+            {
+                Console.WriteLine("Cislo: " + hledany + " NENALEZENO");
+            }
+
+            if (bezZarazky(pole, hledany) == true)
+            {
+                Console.WriteLine("Cislo: " + hledany + " NALEZENO");
+            }
+            else
             {
                 Console.WriteLine("Cislo: " + hledany + " NENALEZENO");
             }

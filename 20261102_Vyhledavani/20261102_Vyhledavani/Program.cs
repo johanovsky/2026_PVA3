@@ -50,6 +50,85 @@ namespace _20261102_Vyhledavani
             return nalezeno;
         }
 
+        /* vyhledavani se zarazkou */
+        public static bool seZarazkou(int[] pole, int hledany)
+        {
+            bool nalezeno = false;
+            int i = 0;
+            
+            // Priprava na hledani
+            //nejprve vytvorime nove pole o jeden prvek delsi
+            int[] novePole = new int[pole.Length + 1];
+            //stare pole prekopiruju do noveho
+            for(i = 0; i < pole.Length; i++)
+            {
+                novePole[i] = pole[i];
+            }
+            //pridani zarazky na konec noveho pole
+            novePole[pole.Length] = hledany;
+
+            //hledani
+            //reset i
+            i = 0;
+            //staci jedna podminka v cyklu
+            while(nalezeno == false)
+            {
+                //tak hledej v novem poli
+                if (novePole[i] == hledany)
+                {
+                    //nalezeno
+                    nalezeno = true;
+                }
+                //jdeme na dalsi prvek
+                i++;
+            }
+            //protoze urcite najdu, tak musim zjistit kde jsem nasel
+            if(i == novePole.Length)
+            {
+                //nasel jsem az tu zarazku -> v puvodnim poli nebyl
+                return false;
+            } else
+            {
+                //nasel jsem driv nez na zarazce -> v puvodnim poli byl
+                return true;
+            }
+        }
+
+        /* binarni vyhledavani */
+        public static bool binarni(int[] pole, int hledany)
+        {
+            //meze -> prvotni nastaveni
+            //leva mez je nulty prvek v poli
+            int left = 0;
+            //prava mez je posledni prvek v poli
+            int right = pole.Length - 1;
+
+            //opakuj dokud se meze neprekrizi
+            do
+            {
+                //spocitej stred
+                int stred = (left + right) / 2;
+                //kontrola stredu
+                if (pole[stred] == hledany)
+                {
+                    //nalezeno
+                    return true;
+                }
+                else if (pole[stred] < hledany)
+                {
+                    //to co hledam je vetsi nez stred -> posunu levou mez
+                    left = stred + 1;
+                } 
+                else
+                {
+                    //to co hledam je mensi nez stred -> posunu pravou mez
+                    right = stred - 1;
+                }
+            } while (left <= right);
+            //kdyz se to dostane az se, tak jsem nenasel
+            return false;
+        }
+
         static void Main(string[] args)
         {
             /* zde vytvorime pole */
@@ -84,6 +163,15 @@ namespace _20261102_Vyhledavani
             {
                 Console.WriteLine("Cislo: " + hledany + " NALEZENO");
             }
+            else
+            {
+                Console.WriteLine("Cislo: " + hledany + " NENALEZENO");
+            }
+
+            if(seZarazkou(pole, hledany) == true)
+            {
+                Console.WriteLine("Cislo: " + hledany + " NALEZENO");
+            } 
             else
             {
                 Console.WriteLine("Cislo: " + hledany + " NENALEZENO");

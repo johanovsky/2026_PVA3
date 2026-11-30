@@ -8,6 +8,7 @@ namespace _20261102_Vyhledavani
 {
     internal class Program
     {
+        static int pocetPokusu = 0;
 
         /* naivni vyhledavani - funkce */
         public static bool Naivni(int[] pole, int hledany)
@@ -31,6 +32,8 @@ namespace _20261102_Vyhledavani
         /* vyhledavani bez zarazky - funkce */
         public static bool bezZarazky(int[] pole, int hledany)
         {
+            //vynulujeme pocet pokusu
+            pocetPokusu = 0;
             bool nalezeno = false;
             int i = 0;
             //dokud nenajdes
@@ -46,6 +49,8 @@ namespace _20261102_Vyhledavani
                 }
                 //jedeme na dalsi
                 i++;
+                //zvysime pocet pokusu
+                pocetPokusu++;
             }
             return nalezeno;
         }
@@ -53,6 +58,8 @@ namespace _20261102_Vyhledavani
         /* vyhledavani se zarazkou */
         public static bool seZarazkou(int[] pole, int hledany)
         {
+            //vynulujeme pocet pokusu
+            pocetPokusu = 0;
             bool nalezeno = false;
             int i = 0;
             
@@ -81,9 +88,13 @@ namespace _20261102_Vyhledavani
                 }
                 //jdeme na dalsi prvek
                 i++;
+                //zvysime pocet pokus
+                pocetPokusu++;
             }
+            //jeste jeden test navic
+            pocetPokusu++;
             //protoze urcite najdu, tak musim zjistit kde jsem nasel
-            if(i == novePole.Length)
+            if (i == novePole.Length)
             {
                 //nasel jsem az tu zarazku -> v puvodnim poli nebyl
                 return false;
@@ -97,6 +108,8 @@ namespace _20261102_Vyhledavani
         /* binarni vyhledavani */
         public static bool binarni(int[] pole, int hledany)
         {
+            //vynulujeme pocet pokusu
+            pocetPokusu = 0;
             //meze -> prvotni nastaveni
             //leva mez je nulty prvek v poli
             int left = 0;
@@ -106,6 +119,8 @@ namespace _20261102_Vyhledavani
             //opakuj dokud se meze neprekrizi
             do
             {
+                //zvysime pocet pokusu
+                pocetPokusu++;
                 //spocitej stred
                 int stred = (left + right) / 2;
                 //kontrola stredu
@@ -132,7 +147,7 @@ namespace _20261102_Vyhledavani
         static void Main(string[] args)
         {
             /* zde vytvorime pole */
-            int[] pole = new int[10];
+            int[] pole = new int[1000];
 
             /* nah. generator */
             Random rd = new Random();
@@ -150,7 +165,7 @@ namespace _20261102_Vyhledavani
 
             //Testujeme vyhledavani
             int hledany = 5;
-            //pouzijeme nasi funkci v podmince
+            //test naivniho vyhledavani
             if(Naivni(pole, hledany) == true)
             {
                 Console.WriteLine("Cislo: " + hledany + " NALEZENO");
@@ -158,7 +173,7 @@ namespace _20261102_Vyhledavani
             {
                 Console.WriteLine("Cislo: " + hledany + " NENALEZENO");
             }
-
+            //test vyhledavani bez zarazky
             if (bezZarazky(pole, hledany) == true)
             {
                 Console.WriteLine("Cislo: " + hledany + " NALEZENO");
@@ -167,7 +182,9 @@ namespace _20261102_Vyhledavani
             {
                 Console.WriteLine("Cislo: " + hledany + " NENALEZENO");
             }
-
+            //vypiseme pocet pokusu
+            Console.WriteLine("Bez zarazky, pocet pokusu: " + pocetPokusu);
+            //test vzhledavani se zarazkou
             if(seZarazkou(pole, hledany) == true)
             {
                 Console.WriteLine("Cislo: " + hledany + " NALEZENO");
@@ -176,6 +193,35 @@ namespace _20261102_Vyhledavani
             {
                 Console.WriteLine("Cislo: " + hledany + " NENALEZENO");
             }
+            //vypiseme pocet pokusu
+            Console.WriteLine("Se zarazkou, pocet pokusu: " + pocetPokusu);
+            //seradime pole ve kterem vyhledavame
+            Array.Sort(pole);
+            //vypis serazeneho pole foreach
+            foreach(int cislo in pole)
+            {
+                Console.Write(cislo + ", ");
+            }
+            Console.WriteLine();
+            //vypis serazeneho
+            /*
+            for (int i = 0; i < pole.Length; i++)
+            {
+                Console.Write(pole[i] + ", ");
+            }
+            Console.WriteLine();
+            */
+            //test binarniho vyhledavani
+            if (binarni(pole, hledany) == true)
+            {
+                Console.WriteLine("Cislo: " + hledany + " NALEZENO");
+            }
+            else
+            {
+                Console.WriteLine("Cislo: " + hledany + " NENALEZENO");
+            }
+            //vypiseme pocet pokusu
+            Console.WriteLine("Binarni, pocet pokusu: " + pocetPokusu);
         }
     }
 }
